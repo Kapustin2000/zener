@@ -1,6 +1,7 @@
 [package]
 name = "zener"
 version = "0.1.0"
+license = "MIT"
 edition = "2024"
 description = "Zener UI: ratatui front-end that renders the harness snapshot (observe snapshot --json). Read-only; no Store access."
 publish = false

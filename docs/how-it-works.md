@@ -3,7 +3,7 @@
 One leaf is one run of a `pi` agent, in its own Herdr tab, for a single task. This page follows it from launch to close. The principle throughout: task status is determined by recorded events, never by what the agent says.
 
 <p align="center">
-  <img src="assets/task-lifecycle.svg" alt="Task lifecycle: spawn, admission, Herdr pane, pi leaf, leaf-report, complete, verify, close" width="100%"/>
+  <img src="assets/task-lifecycle.svg" alt="One task in eight steps, from spawn to close, with lanes for the Herdr tab, the pi agent, the task state and the recorded events" width="100%"/>
 </p>
 
 ## Leaf task lifecycle

@@ -1,74 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" width="1280" height="600" role="img" aria-labelledby="t d">
-<title id="t">Zener: many coding agents, one gate, one record</title>
-<desc id="d">Tasks wait in a queue and pass one admission gate. One task is refused with the reason PATH_CONFLICT. Three admitted tasks run as pi agents in terminal panes. One agent says it is done: that is a claim. Its stored report in the append-only Postgres event stream is what counts.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 712" width="1280" height="712" role="img" aria-labelledby="t d">
+<title id="t">Zener decides and records, Herdr shows the work, pi does it</title>
+<desc id="d">Three programs. Zener decides: tasks wait at one admission gate with ten slots, and one task is refused with PATH_CONFLICT before any agent starts. Herdr shows the work: each admitted task has its own terminal tab, labelled with the task, provider and model, and a pi coding agent runs in its pane. Zener records: one agent says it is done, which is a claim until its leaf_report is stored in the append-only Postgres event stream.</desc>
 <style>
 text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;fill:#16231C}
-.b{font-weight:700} .s{fill:#41604D} .o{fill:#B93408} .m{text-anchor:middle} .e{text-anchor:end} .i{fill:#FBFDF6}
+.b{font-weight:700} .s{fill:#41604D} .o{fill:#B93408} .m{text-anchor:middle} .e{text-anchor:end} .i{fill:#FBFDF6} .d{fill:#A9C2B2}
 .w{fill:none;stroke:#16231C} .h{fill:none;stroke:#E8481C}
-@media (prefers-reduced-motion:no-preference){@keyframes c{50%{opacity:0}}.cur{animation:c 1.2s steps(1) infinite}}
+@media (prefers-reduced-motion:no-preference){@keyframes c{50%{fill-opacity:0}}.cur{animation:c 1.2s steps(1) infinite}}
 </style>
 <defs>
 <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M10 0V50M20 0V50M30 0V50M40 0V50M0 10H50M0 20H50M0 30H50M0 40H50" stroke="#E2EAD7" fill="none"/><path d="M0 0V50M0 0H50" stroke="#CFDDC4" stroke-width="1.5" fill="none"/></pattern>
-<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#16231C"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#E8481C"/></marker>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#16231C"/></marker><marker id="as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#16231C"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#E8481C"/></marker><marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#A9C2B2"/></marker>
 </defs>
-<rect width="1280" height="600" rx="6" fill="#EEF3E3"/><rect width="1280" height="600" rx="6" fill="url(#g)"/>
-<g transform="translate(40 34) scale(.66) translate(-669.8 -62)"><path d="M669.8 73.2L774.0 118.0L669.8 162.8Z" fill="#E8481C"/><path d="M728.1 73.0H787.6L738.0 163.0H797.5" fill="none" stroke="#EEF3E3" stroke-width="36"/><path d="M728.1 73.0H787.6L738.0 163.0H797.5" fill="none" stroke="#16231C" stroke-width="22" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M893.6 73.0H842.1V163.0H893.6M842.1 118.0H885.3" fill="none" stroke="#16231C" stroke-width="22" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M938.2 174V62M992.6 174V62" fill="none" stroke="#16231C" stroke-width="22" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M927.2 62H952.5L1003.6 174H978.3Z" fill="#16231C"/><path d="M1099.7 73.0H1048.2V163.0H1099.7M1048.2 118.0H1091.4" fill="none" stroke="#16231C" stroke-width="22" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M1144.3 174V73.0H1166.5A25.2 25.2 0 0 1 1166.5 123.5H1144.3" fill="none" stroke="#16231C" stroke-width="22" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M1150.0 123.5H1175.3L1204.9 174H1178.5Z" fill="#16231C"/></g>
-<text x="440" y="66" class="b" font-size="26">Many coding agents. One gate.</text>
-<text x="440" y="102" class="b" font-size="26">Nothing counts until it is on record.</text>
-<text x="40" y="172" class="s" font-size="18">tasks waiting</text>
-<rect x="40" y="192" width="110" height="40" fill="#FBFDF6" stroke="#16231C" stroke-width="2" />
-<text x="95" y="219" class="b m" font-size="18">EX-5</text>
-<rect x="40" y="248" width="110" height="40" fill="#FBFDF6" stroke="#16231C" stroke-width="2" />
-<text x="95" y="275" class="b m" font-size="18">EX-6</text>
-<rect x="40" y="304" width="110" height="40" fill="#FBFDF6" stroke="#16231C" stroke-width="2" />
-<text x="95" y="331" class="b m" font-size="18">EX-7</text>
-<path class="w" d="M150 212H196V268H400" stroke-width="2.5"/>
-<path class="w" d="M150 324H196V268" stroke-width="2.5"/>
-<path class="w" d="M150 268H196" stroke-width="2.5"/>
-<text x="330" y="172" class="b m" font-size="18">admission</text>
-<rect x="300" y="188" width="60" height="56" fill="#16231C" stroke="#16231C" stroke-width="2" />
-<rect x="300" y="292" width="60" height="110" fill="#16231C" stroke="#16231C" stroke-width="2" />
-<path d="M322 258L340 268L322 278Z" fill="#16231C"/>
-<path class="h" d="M300 372H262V404H206" stroke-width="3" marker-end="url(#ao)"/>
-<rect x="90" y="384" width="110" height="40" fill="#FBFDF6" stroke="#E8481C" stroke-width="2.5" />
-<text x="145" y="411" class="b m o" font-size="18">EX-8</text>
-<text x="90" y="450" class="b o" font-size="18">refused: PATH_CONFLICT</text>
-<text x="470" y="172" class="s" font-size="18">terminal panes</text>
-<path class="w" d="M400 218V374" stroke-width="2.5"/>
-<path class="w" d="M400 218H462" stroke-width="2.5" marker-end="url(#a)"/>
-<rect x="470" y="188" width="770" height="60" fill="#16231C" stroke="#16231C" stroke-width="2" />
-<text x="490" y="225" class="b" font-size="20" style="fill:#E8481C">$ pi</text>
-<text x="556" y="225" class="b i" font-size="20">EX-1</text>
-<text x="640" y="225" class="i" font-size="20">reading src/parser.ts</text>
-<rect class="cur" x="901" y="208" width="11" height="21" fill="#FBFDF6"/>
-<path class="w" d="M400 296H462" stroke-width="2.5" marker-end="url(#a)"/>
-<rect x="470" y="266" width="770" height="60" fill="#16231C" stroke="#16231C" stroke-width="2" />
-<text x="490" y="303" class="b" font-size="20" style="fill:#E8481C">$ pi</text>
-<text x="556" y="303" class="b i" font-size="20">EX-2</text>
-<text x="640" y="303" class="i" font-size="20">npm test: 2 failed, fixing</text>
-<rect class="cur" x="961" y="286" width="11" height="21" fill="#FBFDF6"/>
-<path class="w" d="M400 374H462" stroke-width="2.5" marker-end="url(#a)"/>
-<rect x="470" y="344" width="770" height="60" fill="#16231C" stroke="#16231C" stroke-width="2" />
-<text x="490" y="381" class="b" font-size="20" style="fill:#E8481C">$ pi</text>
-<text x="556" y="381" class="b i" font-size="20">EX-3</text>
-<text x="640" y="381" class="i" font-size="20">"done, all tests pass"</text>
-<text x="1220" y="381" class="b e" font-size="20" style="fill:#FF8A66">a claim</text>
-<rect x="0" y="484" width="1280" height="116" fill="#16231C" stroke="#16231C" stroke-width="2" />
-<text x="40" y="526" class="b i" font-size="20">Postgres</text>
-<text x="40" y="552" class="i" font-size="18">event_stream</text>
-<text x="40" y="577" class="" font-size="18" style="fill:#A9C2B2">append-only</text>
-<rect x="226" y="508" width="182" height="68" fill="#FBFDF6" stroke="#FBFDF6" stroke-width="2" />
-<text x="317.0" y="537" class="b m" font-size="18">child_admitted</text>
-<text x="317.0" y="562" class="m s" font-size="18">EX-3</text>
-<rect x="424" y="508" width="172" height="68" fill="#FBFDF6" stroke="#FBFDF6" stroke-width="2" />
-<text x="510.0" y="537" class="b m" font-size="18">child_started</text>
-<text x="510.0" y="562" class="m s" font-size="18">EX-3</text>
-<rect x="612" y="508" width="172" height="68" fill="#FBFDF6" stroke="#E8481C" stroke-width="5" />
-<text x="698.0" y="537" class="b m" font-size="18">leaf_report</text>
-<text x="698.0" y="562" class="m s" font-size="18">EX-3</text>
-<path class="h" d="M698.0 404V500" stroke-width="3.5" marker-end="url(#ao)"/>
-<text x="716.0" y="452" class="b o" font-size="18">the report is stored, then it counts</text>
-<rect x="800" y="508" width="194" height="68" fill="#FBFDF6" stroke="#FBFDF6" stroke-width="2" />
-<text x="897.0" y="537" class="b m" font-size="18">child_completed</text>
-<text x="897.0" y="562" class="m s" font-size="18">EX-3</text>
+<rect width="1280" height="712" rx="6" fill="#EEF3E3"/><rect width="1280" height="712" rx="6" fill="url(#g)"/>
+<g transform="translate(40 36) scale(.66) translate(-669.8 -62)"><path d="M669.8 73.2L774.0 118.0L669.8 162.8Z" fill="#E8481C"/><path d="M728.1 73.0H787.6L738.0 163.0H797.5" fill="none" stroke="#EEF3E3" stroke-width="36"/><path d="M728.1 73.0H787.6L738.0 163.0H797.5" fill="none" stroke="#16231C" stroke-width="22" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M893.6 73.0H842.1V163.0H893.6M842.1 118.0H885.3" fill="none" stroke="#16231C" stroke-width="22" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M938.2 174V62M992.6 174V62" fill="none" stroke="#16231C" stroke-width="22" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M927.2 62H952.5L1003.6 174H978.3Z" fill="#16231C"/><path d="M1099.7 73.0H1048.2V163.0H1099.7M1048.2 118.0H1091.4" fill="none" stroke="#16231C" stroke-width="22" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M1144.3 174V73.0H1166.5A25.2 25.2 0 0 1 1166.5 123.5H1144.3" fill="none" stroke="#16231C" stroke-width="22" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M1150.0 123.5H1175.3L1204.9 174H1178.5Z" fill="#16231C"/></g>
+<rect x="452" y="30" width="80" height="30" rx="4" fill="#E8481C" stroke="#16231C" stroke-width="2"/><text x="492.0" y="51.3" class="b m" font-size="18" style="fill:#16231C">ZENER</text>
+<text x="548" y="52" class="b" font-size="20">decides what may start, and keeps the record</text>
+<rect x="452" y="68" width="80" height="30" rx="4" fill="#16231C" stroke="#16231C" stroke-width="2"/><text x="492.0" y="89.3" class="b m" font-size="18" style="fill:#FBFDF6">HERDR</text>
+<text x="548" y="90" class="b" font-size="20">shows every task in its own terminal tab</text>
+<rect x="452" y="106" width="45" height="30" rx="4" fill="#16231C" stroke="#E8481C" stroke-width="2"/><text x="474.5" y="127.3" class="b m" font-size="18" style="fill:#FF8A66">pi</text>
+<text x="548" y="128" class="b" font-size="20">is the coding agent at work in each pane</text>
+<path d="M40 176H336V560H1240V694H40Z" transform="translate(8 8)" fill="#BFCDB2"/>
+<path d="M40 176H336V560H1240V694H40Z" fill="#FBFDF6" stroke="#16231C" stroke-width="2.5"/>
+<rect x="58" y="192" width="80" height="30" rx="4" fill="#E8481C" stroke="#16231C" stroke-width="2"/><text x="98.0" y="213.3" class="b m" font-size="18" style="fill:#16231C">ZENER</text>
+<text x="150" y="214" class="b" font-size="20">decides</text>
+<text x="58" y="256" class="s" font-size="18">tasks waiting</text>
+<rect x="58" y="268" width="78" height="36" fill="#FBFDF6" stroke="#16231C" stroke-width="2" />
+<text x="97" y="293" class="b m" font-size="18">EX-5</text>
+<rect x="146" y="268" width="78" height="36" fill="#FBFDF6" stroke="#16231C" stroke-width="2" />
+<text x="185" y="293" class="b m" font-size="18">EX-6</text>
+<rect x="234" y="268" width="78" height="36" fill="#FBFDF6" stroke="#16231C" stroke-width="2" />
+<text x="273" y="293" class="b m" font-size="18">EX-7</text>
+<path class="w" d="M97 304V322H273V304" stroke-width="2.5" />
+<path class="w" d="M185 304V340" stroke-width="2.5" marker-end="url(#a)" />
+<rect x="58" y="346" width="260" height="78" fill="#16231C" stroke="#16231C" stroke-width="2" />
+<text x="74" y="374" class="b i" font-size="20">admission</text>
+<text x="302" y="374" class="e d" font-size="18">3 of 10</text>
+<rect x="74.0" y="390" width="17" height="17" fill="#E8481C" stroke="#E8481C" stroke-width="2" />
+<rect x="97.4" y="390" width="17" height="17" fill="#E8481C" stroke="#E8481C" stroke-width="2" />
+<rect x="120.8" y="390" width="17" height="17" fill="#E8481C" stroke="#E8481C" stroke-width="2" />
+<rect x="144.2" y="390" width="17" height="17" fill="#16231C" stroke="#A9C2B2" stroke-width="2" />
+<rect x="167.6" y="390" width="17" height="17" fill="#16231C" stroke="#A9C2B2" stroke-width="2" />
+<rect x="191.0" y="390" width="17" height="17" fill="#16231C" stroke="#A9C2B2" stroke-width="2" />
+<rect x="214.39999999999998" y="390" width="17" height="17" fill="#16231C" stroke="#A9C2B2" stroke-width="2" />
+<rect x="237.79999999999998" y="390" width="17" height="17" fill="#16231C" stroke="#A9C2B2" stroke-width="2" />
+<rect x="261.2" y="390" width="17" height="17" fill="#16231C" stroke="#A9C2B2" stroke-width="2" />
+<rect x="284.6" y="390" width="17" height="17" fill="#16231C" stroke="#A9C2B2" stroke-width="2" />
+<path class="w" d="M318 372H372" stroke-width="4" marker-end="url(#a)" />
+<path class="h" d="M98 424V446" stroke-width="3" marker-end="url(#ao)" />
+<rect x="58" y="452" width="80" height="36" fill="#FBFDF6" stroke="#E8481C" stroke-width="2.5" />
+<text x="98" y="477" class="b m o" font-size="18">EX-8</text>
+<text x="152" y="477" class="b o" font-size="18">refused</text>
+<text x="58" y="514" class="b o" font-size="18">PATH_CONFLICT</text>
+<text x="58" y="540" class="s" font-size="18">no agent was started</text>
+<rect x="389" y="185" width="860" height="352" fill="#E8481C"/>
+<rect x="380" y="176" width="860" height="352" fill="#16231C" stroke="#16231C" stroke-width="2" />
+<rect x="380" y="176" width="860" height="46" fill="#2B4035"/>
+<rect x="394" y="184" width="80" height="30" rx="4" fill="#FBFDF6" stroke="#FBFDF6" stroke-width="2"/><text x="434.0" y="205.3" class="b m" font-size="18" style="fill:#16231C">HERDR</text>
+<text x="488" y="206" class="i b" font-size="18">one tab per task, watch any agent live</text>
+<text x="1224" y="206" class="e d" font-size="18">workspace w1</text>
+<path d="M396 270V241Q396 234 403 234H839Q846 234 846 241V270Z" fill="#2B4035"/>
+<text x="408" y="259" class="i" font-size="18">EX-1 · zai-coding-cn · glm-5.3-flash</text>
+<rect x="396" y="270" width="828" height="50" fill="#0E1712" stroke="#2B4035" stroke-width="2"/>
+<rect x="410" y="280" width="45" height="30" rx="4" fill="#16231C" stroke="#E8481C" stroke-width="2"/><text x="432.5" y="301.3" class="b m" font-size="18" style="fill:#FF8A66">pi</text>
+<text x="469" y="302" class="i" font-size="20">reading src/parser.ts<tspan class="cur"> █</tspan></text>
+<path d="M396 368V339Q396 332 403 332H839Q846 332 846 339V368Z" fill="#2B4035"/>
+<text x="408" y="357" class="i" font-size="18">EX-2 · anthropic · claude-sonnet-5-5</text>
+<rect x="396" y="368" width="828" height="50" fill="#0E1712" stroke="#2B4035" stroke-width="2"/>
+<rect x="410" y="378" width="45" height="30" rx="4" fill="#16231C" stroke="#E8481C" stroke-width="2"/><text x="432.5" y="399.3" class="b m" font-size="18" style="fill:#FF8A66">pi</text>
+<text x="469" y="400" class="i" font-size="20">npm test: 2 failed, fixing<tspan class="cur"> █</tspan></text>
+<path d="M396 466V437Q396 430 403 430H839Q846 430 846 437V466Z" fill="#2B4035"/>
+<text x="408" y="455" class="i" font-size="18">EX-3 · anthropic · claude-haiku-5-5</text>
+<rect x="396" y="466" width="828" height="50" fill="#0E1712" stroke="#2B4035" stroke-width="2"/>
+<rect x="410" y="476" width="45" height="30" rx="4" fill="#16231C" stroke="#E8481C" stroke-width="2"/><text x="432.5" y="497.3" class="b m" font-size="18" style="fill:#FF8A66">pi</text>
+<text x="469" y="498" class="i" font-size="20">"done, all tests pass"</text>
+<text x="1208" y="498" class="b e" font-size="20" style="fill:#FF8A66">a claim</text>
+<rect x="58" y="578" width="80" height="30" rx="4" fill="#E8481C" stroke="#16231C" stroke-width="2"/><text x="98.0" y="599.3" class="b m" font-size="18" style="fill:#16231C">ZENER</text>
+<text x="150" y="600" class="b" font-size="20">records</text>
+<text x="58" y="640" class="b" font-size="18">Postgres event_stream</text>
+<text x="58" y="666" class="s" font-size="18">append-only</text>
+<rect x="344" y="612" width="187" height="64" fill="#FBFDF6" stroke="#16231C" stroke-width="2" />
+<text x="437.5" y="640" class="b m" font-size="18">child_admitted</text>
+<text x="437.5" y="664" class="m s" font-size="18">EX-3</text>
+<rect x="543" y="612" width="187" height="64" fill="#FBFDF6" stroke="#16231C" stroke-width="2" />
+<text x="636.5" y="640" class="b m" font-size="18">pane_lifecycle</text>
+<text x="636.5" y="664" class="m s" font-size="18">EX-3</text>
+<rect x="742" y="612" width="176" height="64" fill="#FBFDF6" stroke="#16231C" stroke-width="2" />
+<text x="830.0" y="640" class="b m" font-size="18">child_started</text>
+<text x="830.0" y="664" class="m s" font-size="18">EX-3</text>
+<rect x="930" y="612" width="153" height="64" fill="#FBFDF6" stroke="#E8481C" stroke-width="5" />
+<text x="1006.5" y="640" class="b m" font-size="18">leaf_report</text>
+<text x="1006.5" y="664" class="m s" font-size="18">EX-3</text>
+<path class="h" d="M1006.5 520V602" stroke-width="4" marker-end="url(#ao)" />
+<text x="988.5" y="594" class="b o e" font-size="18">a claim until stored</text>
+<text x="1103" y="652" class="b" font-size="24">…</text>
+<path class="w" d="M402 546V600" stroke-width="3" marker-end="url(#a)" marker-start="url(#as)"/>
+<text x="420" y="594" class="b" font-size="18">census: live panes vs record</text>
 </svg>

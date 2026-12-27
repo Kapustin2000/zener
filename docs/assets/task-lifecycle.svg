@@ -1,90 +1,105 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 712" width="1280" height="712" role="img" aria-labelledby="t d">
-<title id="t">One task, launched by an orchestrator, from spawn to close</title>
-<desc id="d">Timing diagram. Eight steps: spawn, admission, pane, pi works, report, complete, verify, close. Below them: the pane opening and closing, the agent working, the task state (admitted, started, completed, verified) and the event recorded at each step from admission on.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 748" width="1280" height="748" role="img" aria-labelledby="t d">
+<title id="t">One task from spawn to close, across Zener, Herdr and pi</title>
+<desc id="d">Timing diagram with eight steps that Zener drives: spawn, admit, open tab, start pi, report, complete, verify, close. A Herdr lane shows the task's tab, labelled with task, provider and model, open from step 3 to step 8. A pi lane shows the agent working from step 4 until it files its report at step 5. Below them are the task state (admitted, started, completed, verified) and the events recorded: child_admitted, pane_lifecycle, child_started, leaf_report, child_completed twice, pane_lifecycle.</desc>
 <style>
 text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;fill:#16231C}
-.b{font-weight:700} .s{fill:#41604D} .o{fill:#B93408} .m{text-anchor:middle} .e{text-anchor:end} .i{fill:#FBFDF6}
+.b{font-weight:700} .s{fill:#41604D} .o{fill:#B93408} .m{text-anchor:middle} .e{text-anchor:end} .i{fill:#FBFDF6} .d{fill:#A9C2B2}
 .w{fill:none;stroke:#16231C} .h{fill:none;stroke:#E8481C}
 </style>
 <defs>
 <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M10 0V50M20 0V50M30 0V50M40 0V50M0 10H50M0 20H50M0 30H50M0 40H50" stroke="#E2EAD7" fill="none"/><path d="M0 0V50M0 0H50" stroke="#CFDDC4" stroke-width="1.5" fill="none"/></pattern>
-<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#16231C"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#E8481C"/></marker>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#16231C"/></marker><marker id="as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#16231C"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#E8481C"/></marker><marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#A9C2B2"/></marker>
 </defs>
-<rect width="1280" height="712" rx="6" fill="#EEF3E3"/><rect width="1280" height="712" rx="6" fill="url(#g)"/>
-<text x="40" y="56" class="b" font-size="28">One task, launched by an orchestrator</text>
-<path d="M230 150V330" stroke="#41604D" stroke-width="1.5" stroke-dasharray="3 6"/>
-<circle cx="230" cy="100" r="16" fill="#16231C"/>
-<text x="230" y="106" class="b m i" font-size="18">1</text>
-<text x="230" y="142" class="b m" font-size="18">spawn</text>
-<path d="M365 150V418" stroke="#41604D" stroke-width="1.5" stroke-dasharray="3 6"/>
-<circle cx="365" cy="100" r="16" fill="#16231C"/>
-<text x="365" y="106" class="b m i" font-size="18">2</text>
-<text x="365" y="142" class="b m" font-size="18">admission</text>
-<path d="M500 150V418" stroke="#41604D" stroke-width="1.5" stroke-dasharray="3 6"/>
-<circle cx="500" cy="100" r="16" fill="#16231C"/>
-<text x="500" y="106" class="b m i" font-size="18">3</text>
-<text x="500" y="142" class="b m" font-size="18">pane</text>
-<path d="M635 150V418" stroke="#41604D" stroke-width="1.5" stroke-dasharray="3 6"/>
-<circle cx="635" cy="100" r="16" fill="#16231C"/>
-<text x="635" y="106" class="b m i" font-size="18">4</text>
-<text x="635" y="142" class="b m" font-size="18">pi works</text>
-<path d="M790 150V418" stroke="#41604D" stroke-width="1.5" stroke-dasharray="3 6"/>
-<circle cx="790" cy="100" r="16" fill="#16231C"/>
-<text x="790" y="106" class="b m i" font-size="18">5</text>
-<text x="790" y="142" class="b m" font-size="18">report</text>
-<path d="M925 150V418" stroke="#41604D" stroke-width="1.5" stroke-dasharray="3 6"/>
-<circle cx="925" cy="100" r="16" fill="#16231C"/>
-<text x="925" y="106" class="b m i" font-size="18">6</text>
-<text x="925" y="142" class="b m" font-size="18">complete</text>
-<path d="M1060 150V418" stroke="#41604D" stroke-width="1.5" stroke-dasharray="3 6"/>
-<circle cx="1060" cy="100" r="16" fill="#16231C"/>
-<text x="1060" y="106" class="b m i" font-size="18">7</text>
-<text x="1060" y="142" class="b m" font-size="18">verify</text>
-<path d="M1195 150V418" stroke="#41604D" stroke-width="1.5" stroke-dasharray="3 6"/>
-<circle cx="1195" cy="100" r="16" fill="#16231C"/>
-<text x="1195" y="106" class="b m i" font-size="18">8</text>
-<text x="1195" y="142" class="b m" font-size="18">close</text>
-<text x="40" y="205" class="b" font-size="18">pane</text>
-<path class="w" d="M190 222H494L506 180H1189L1201 222H1240" stroke-width="4"/>
-<text x="40" y="281" class="b" font-size="18">agent</text>
-<path class="h" stroke-width="4" stroke-linejoin="round" d="M190 276H635L648 296L664 250L680 300L694 262L708 290L722 246L738 298L752 264L766 286L778 276H1240"/>
-<text x="40" y="354" class="b" font-size="18">task state</text>
-<path class="w" d="M190 348H365" stroke-width="4"/>
-<path d="M375 326H625L635 348L625 370H375L365 348Z" fill="#FBFDF6" stroke="#16231C" stroke-width="2.5"/>
-<text x="500.0" y="354" class="b m" font-size="18">admitted</text>
-<path d="M645 326H915L925 348L915 370H645L635 348Z" fill="#FBFDF6" stroke="#16231C" stroke-width="2.5"/>
-<text x="780.0" y="354" class="b m" font-size="18">started</text>
-<path d="M935 326H1050L1060 348L1050 370H935L925 348Z" fill="#FBFDF6" stroke="#16231C" stroke-width="2.5"/>
-<text x="992.5" y="354" class="b m" font-size="18">completed</text>
-<path d="M1070 326H1230L1240 348L1230 370H1070L1060 348Z" fill="#FBFDF6" stroke="#16231C" stroke-width="2.5"/>
-<text x="1150.0" y="354" class="b m" font-size="18">verified</text>
-<text x="40" y="440" class="b" font-size="18">recorded</text>
-<text x="40" y="462" class="b" font-size="18">events</text>
-<path class="w" d="M190 440H1240" stroke-width="5"/>
-<rect x="357" y="416" width="16" height="48" fill="#E8481C" stroke="#16231C" stroke-width="2.5" />
-<text x="365" y="492" class="m" font-size="18">child_admitted</text>
-<rect x="492" y="416" width="16" height="48" fill="#E8481C" stroke="#16231C" stroke-width="2.5" />
-<text x="500" y="520" class="m" font-size="18">pane_lifecycle</text>
-<rect x="627" y="416" width="16" height="48" fill="#E8481C" stroke="#16231C" stroke-width="2.5" />
-<text x="635" y="492" class="m" font-size="18">child_started</text>
-<rect x="782" y="416" width="16" height="48" fill="#E8481C" stroke="#16231C" stroke-width="2.5" />
-<text x="790" y="520" class="m" font-size="18">leaf_report</text>
-<rect x="917" y="416" width="16" height="48" fill="#E8481C" stroke="#16231C" stroke-width="2.5" />
-<text x="925" y="492" class="m" font-size="18">child_completed</text>
-<rect x="1052" y="416" width="16" height="48" fill="#E8481C" stroke="#16231C" stroke-width="2.5" />
-<text x="1060" y="520" class="m" font-size="18">child_completed</text>
-<rect x="1187" y="416" width="16" height="48" fill="#E8481C" stroke="#16231C" stroke-width="2.5" />
-<text x="1240" y="492" class="e" font-size="18">pane_lifecycle</text>
-<path class="w" d="M40 552H1240" stroke-width="2"/>
-<text x="40" y="592" class="b o" font-size="20">Refused at step 2, always with a reason</text>
-<text x="40" y="624" class="" font-size="18">PATH_CONFLICT</text>
-<text x="260" y="624" class="" font-size="18">GLOBAL_CEILING</text>
-<text x="40" y="652" class="" font-size="18">PROVIDER_CAPACITY</text>
-<text x="260" y="652" class="" font-size="18">LANE_CAP_REACHED</text>
-<text x="40" y="680" class="" font-size="18">PROBE_UNAVAILABLE</text>
-<text x="260" y="680" class="" font-size="18">POWER_GUARD_ON_BATTERY_LOW</text>
-<text x="660" y="592" class="b o" font-size="20">When an attempt fails</text>
-<text x="660" y="624" class="" font-size="18">A wave allows 3 attempts, then the</text>
-<text x="660" y="652" class="" font-size="18">orchestrator decides.</text>
-<text x="660" y="680" class="" font-size="18">Provider limit: failover to a listed route.</text>
+<rect width="1280" height="748" rx="6" fill="#EEF3E3"/><rect width="1280" height="748" rx="6" fill="url(#g)"/>
+<text x="40" y="56" class="b" font-size="28">One task, from spawn to close</text>
+<rect x="40" y="98" width="80" height="30" rx="4" fill="#E8481C" stroke="#16231C" stroke-width="2"/><text x="80.0" y="119.3" class="b m" font-size="18" style="fill:#16231C">ZENER</text>
+<text x="40" y="150" class="s" font-size="18">drives</text>
+<path d="M215 162V200" stroke="#41604D" stroke-width="1.5" stroke-dasharray="3 6"/>
+<circle cx="215" cy="104" r="16" fill="#16231C"/>
+<text x="215" y="110" class="b m i" font-size="18">1</text>
+<text x="215" y="150" class="b m" font-size="18">spawn</text>
+<path d="M330 162V452" stroke="#41604D" stroke-width="1.5" stroke-dasharray="3 6"/>
+<circle cx="330" cy="104" r="16" fill="#16231C"/>
+<text x="330" y="110" class="b m i" font-size="18">2</text>
+<text x="330" y="150" class="b m" font-size="18">admit</text>
+<path d="M450 162V452" stroke="#41604D" stroke-width="1.5" stroke-dasharray="3 6"/>
+<circle cx="450" cy="104" r="16" fill="#16231C"/>
+<text x="450" y="110" class="b m i" font-size="18">3</text>
+<text x="450" y="150" class="b m" font-size="18">open tab</text>
+<path d="M580 162V452" stroke="#41604D" stroke-width="1.5" stroke-dasharray="3 6"/>
+<circle cx="580" cy="104" r="16" fill="#16231C"/>
+<text x="580" y="110" class="b m i" font-size="18">4</text>
+<text x="580" y="150" class="b m" font-size="18">start pi</text>
+<path d="M800 162V452" stroke="#41604D" stroke-width="1.5" stroke-dasharray="3 6"/>
+<circle cx="800" cy="104" r="16" fill="#16231C"/>
+<text x="800" y="110" class="b m i" font-size="18">5</text>
+<text x="800" y="150" class="b m" font-size="18">report</text>
+<path d="M930 162V452" stroke="#41604D" stroke-width="1.5" stroke-dasharray="3 6"/>
+<circle cx="930" cy="104" r="16" fill="#16231C"/>
+<text x="930" y="110" class="b m i" font-size="18">6</text>
+<text x="930" y="150" class="b m" font-size="18">complete</text>
+<path d="M1075 162V452" stroke="#41604D" stroke-width="1.5" stroke-dasharray="3 6"/>
+<circle cx="1075" cy="104" r="16" fill="#16231C"/>
+<text x="1075" y="110" class="b m i" font-size="18">7</text>
+<text x="1075" y="150" class="b m" font-size="18">verify</text>
+<path d="M1205 162V452" stroke="#41604D" stroke-width="1.5" stroke-dasharray="3 6"/>
+<circle cx="1205" cy="104" r="16" fill="#16231C"/>
+<text x="1205" y="110" class="b m i" font-size="18">8</text>
+<text x="1205" y="150" class="b m" font-size="18">close</text>
+<rect x="40" y="200" width="80" height="30" rx="4" fill="#16231C" stroke="#16231C" stroke-width="2"/><text x="80.0" y="221.3" class="b m" font-size="18" style="fill:#FBFDF6">HERDR</text>
+<text x="40" y="254" class="s" font-size="18">tab and pane</text>
+<path class="w" d="M190 216H450" stroke-width="2" stroke-dasharray="2 7"/>
+<path class="w" d="M1205 216H1240" stroke-width="2" stroke-dasharray="2 7"/>
+<rect x="456" y="198" width="755" height="48" fill="#E8481C"/>
+<rect x="450" y="192" width="755" height="48" fill="#16231C" stroke="#16231C" stroke-width="2" />
+<path d="M460 240V205Q460 198 467 198H893Q900 198 900 205V240Z" fill="#2B4035"/>
+<text x="472" y="223" class="i" font-size="18">EX-1 · zai-coding-cn · glm-5.3-flash</text>
+<text x="1191" y="223" class="e d" font-size="18">closed at step 8</text>
+<rect x="40" y="286" width="45" height="30" rx="4" fill="#16231C" stroke="#E8481C" stroke-width="2"/><text x="62.5" y="307.3" class="b m" font-size="18" style="fill:#FF8A66">pi</text>
+<text x="40" y="340" class="s" font-size="18">the agent</text>
+<path class="w" d="M190 302H580" stroke-width="2" stroke-dasharray="2 7"/>
+<path class="w" d="M1205 302H1240" stroke-width="2" stroke-dasharray="2 7"/>
+<rect x="580" y="280" width="220" height="44" fill="#E8481C" stroke="#16231C" stroke-width="2.5" />
+<text x="690.0" y="308" class="b m" font-size="18">works on the card</text>
+<rect x="800" y="280" width="405" height="44" fill="#FBFDF6" stroke="#16231C" stroke-width="2.5" />
+<text x="816" y="308" class="s" font-size="18">report filed</text>
+<text x="40" y="394" class="b" font-size="18">task state</text>
+<path class="w" d="M190 388H330" stroke-width="2" stroke-dasharray="2 7"/>
+<path d="M340 366H570L580 388L570 410H340L330 388Z" fill="#FBFDF6" stroke="#16231C" stroke-width="2.5"/>
+<text x="455.0" y="394" class="b m" font-size="18">admitted</text>
+<path d="M590 366H920L930 388L920 410H590L580 388Z" fill="#FBFDF6" stroke="#16231C" stroke-width="2.5"/>
+<text x="755.0" y="394" class="b m" font-size="18">started</text>
+<path d="M940 366H1065L1075 388L1065 410H940L930 388Z" fill="#FBFDF6" stroke="#16231C" stroke-width="2.5"/>
+<text x="1002.5" y="394" class="b m" font-size="18">completed</text>
+<path d="M1085 366H1230L1240 388L1230 410H1085L1075 388Z" fill="#FBFDF6" stroke="#16231C" stroke-width="2.5"/>
+<text x="1157.5" y="394" class="b m" font-size="18">verified</text>
+<text x="40" y="474" class="b" font-size="18">the record</text>
+<text x="40" y="498" class="s" font-size="18">event_stream</text>
+<path class="w" d="M190 476H1240" stroke-width="5" />
+<rect x="322" y="452" width="16" height="48" fill="#E8481C" stroke="#16231C" stroke-width="2.5" />
+<text x="330" y="528" class="m" font-size="18">child_admitted</text>
+<rect x="442" y="452" width="16" height="48" fill="#E8481C" stroke="#16231C" stroke-width="2.5" />
+<text x="450" y="556" class="m" font-size="18">pane_lifecycle</text>
+<rect x="572" y="452" width="16" height="48" fill="#E8481C" stroke="#16231C" stroke-width="2.5" />
+<text x="580" y="528" class="m" font-size="18">child_started</text>
+<rect x="792" y="452" width="16" height="48" fill="#E8481C" stroke="#16231C" stroke-width="2.5" />
+<text x="800" y="556" class="m" font-size="18">leaf_report</text>
+<rect x="922" y="452" width="16" height="48" fill="#E8481C" stroke="#16231C" stroke-width="2.5" />
+<text x="930" y="528" class="m" font-size="18">child_completed</text>
+<rect x="1067" y="452" width="16" height="48" fill="#E8481C" stroke="#16231C" stroke-width="2.5" />
+<text x="1075" y="556" class="m" font-size="18">child_completed</text>
+<rect x="1197" y="452" width="16" height="48" fill="#E8481C" stroke="#16231C" stroke-width="2.5" />
+<text x="1240" y="528" class="e" font-size="18">pane_lifecycle</text>
+<path class="w" d="M40 588H1240" stroke-width="2" />
+<text x="40" y="628" class="b o" font-size="20">Refused at step 2: a reason, and no agent</text>
+<text x="40" y="660" class="" font-size="18">PATH_CONFLICT</text>
+<text x="270" y="660" class="" font-size="18">GLOBAL_CEILING</text>
+<text x="40" y="688" class="" font-size="18">PROVIDER_CAPACITY</text>
+<text x="270" y="688" class="" font-size="18">LANE_CAP_REACHED</text>
+<text x="40" y="716" class="" font-size="18">PROBE_UNAVAILABLE</text>
+<text x="270" y="716" class="" font-size="18">POWER_GUARD_ON_BATTERY_LOW</text>
+<text x="690" y="628" class="b o" font-size="20">When an attempt fails</text>
+<text x="690" y="660" class="" font-size="18">A wave allows 3 attempts, then the</text>
+<text x="690" y="688" class="" font-size="18">orchestrator decides.</text>
+<text x="690" y="716" class="" font-size="18">Provider limit: failover to a listed route.</text>
 </svg>

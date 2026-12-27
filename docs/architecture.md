@@ -1,7 +1,7 @@
 # Architecture
 
 <p align="center">
-  <img src="assets/architecture.svg" alt="Zener architecture: CLI, gateway, orchestration, communication and runtime layers on top of the Postgres event store" width="100%"/>
+  <img src="assets/architecture.svg" alt="Zener's layers over Postgres call Herdr to create tabs, run pi, list panes and close them; pi, pinned to a provider, model and thinking level, answers with agents leaf-report" width="100%"/>
 </p>
 
 The engine is a CLI (`packages/cli`) on top of a set of layers in `src/`. All layers write to and read from one store: Postgres. State lives only there; Herdr panes and `pi` processes are executors, not a source of truth.

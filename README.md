@@ -3,10 +3,10 @@
 **English | [Русская версия](README.ru.md)**
 
 <p align="center">
-  <img src="docs/assets/hero.svg" alt="Zener: tasks wait in a queue and pass one admission gate; one is refused with PATH_CONFLICT; three pi agents run in terminal panes; an agent's “done” is a claim until its report is stored in the append-only Postgres event stream" width="100%"/>
+  <img src="docs/assets/hero.svg" alt="Zener decides what may start and keeps the record; Herdr shows each task in its own terminal tab; pi is the coding agent at work in each pane. A refused task starts no agent, and an agent's “done” is a claim until its report is stored." width="100%"/>
 </p>
 
-Zener runs several coding agents in parallel and keeps a record you can check. It takes a graph of tasks, decides which ones may start, launches each as a `pi` agent in its own terminal pane, and writes launches, reports and decisions to an append-only Postgres table.
+Zener runs several coding agents in parallel and keeps a record you can check. It takes a graph of tasks, decides which ones may start, launches each as a `pi` agent in its own tab of the Herdr terminal multiplexer, and writes launches, reports and decisions to an append-only Postgres table.
 
 It is a personal project: the harness its author used for daily work over a long period, published as a working demo. It is TypeScript that Node runs without a build step, driven from one CLI.
 
@@ -31,7 +31,7 @@ These do not depend on the rest of the code.
 ## Architecture
 
 <p align="center">
-  <img src="docs/assets/architecture.svg" alt="Architecture: the CLI calls the gateway, which uses the orchestration, communication and runtime layers; all of them store state in Postgres, and the runtime layer starts pi agents in Herdr panes" width="100%"/>
+  <img src="docs/assets/architecture.svg" alt="Zener's layers over Postgres call Herdr to create tabs, run pi, list panes and close them; pi, pinned to a provider, model and thinking level, answers with agents leaf-report" width="100%"/>
 </p>
 
 Three programs do the work:
@@ -45,7 +45,7 @@ Postgres is the only store. A database trigger rejects updates and deletes on th
 ## How a task runs
 
 <p align="center">
-  <img src="docs/assets/task-lifecycle.svg" alt="Task lifecycle: spawn, admission, terminal pane, agent at work, stored report, completion, verification, close" width="100%"/>
+  <img src="docs/assets/task-lifecycle.svg" alt="One task in eight steps, from spawn to close, with lanes for the Herdr tab, the pi agent, the task state and the recorded events" width="100%"/>
 </p>
 
 A worker agent is called a *leaf*. It gets one task card and one agent file.
@@ -169,3 +169,7 @@ npm run test:db   # starts and removes its own Postgres container
 ```
 
 Plain `npm test` refuses to run against the local database on port 15432.
+
+## License
+
+[MIT](LICENSE)
