@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>dev.zener.observer</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/node</string>
+    <string>/ABSOLUTE/PATH/TO/zener/packages/cli/harness.ts</string>
+    <string>observer</string>
+    <string>start</string>
+  </array>
+  <!-- Example launchd service. Replace /ABSOLUTE/PATH/TO/zener and the node path.
+       No run id is passed: follow mode tracks the newest live orchestrator run. -->
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>ZENER_DATABASE_URL</key><string>postgresql://zener:zener_local_dev@127.0.0.1:15432/zener</string>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+  <key>WorkingDirectory</key><string>/ABSOLUTE/PATH/TO/zener</string>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>5</integer>
+  <key>StandardOutPath</key><string>/tmp/zener-observer.log</string>
+  <key>StandardErrorPath</key><string>/tmp/zener-observer.err</string>
+</dict>
+</plist>

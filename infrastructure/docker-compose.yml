@@ -1,0 +1,28 @@
+# Local development Postgres for Zener. PostgreSQL >= 15 is required: the schema uses
+# `unique nulls not distinct`. Credentials are non-secret local defaults, overridable with
+# POSTGRES_USER / POSTGRES_PASSWORD / POSTGRES_DB. The port is published on 127.0.0.1 only.
+name: zener
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: zener-postgres15
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-zener}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-zener_local_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-zener}
+    ports:
+      # Non-default host port 15432 to avoid colliding with any host Postgres on 5432.
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - zener_pg15_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-zener} -d ${POSTGRES_DB:-zener}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  zener_pg15_data:

@@ -1,0 +1,373 @@
+// Prisma is the dev-time schema and migration authoring surface only.
+// Runtime queries use the existing pg/Kysely adapters. Other schemas,
+// legacy migration_file_state relations, and operator_mailbox are not owned.
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["public"]
+}
+
+generator kysely {
+  provider     = "prisma-kysely"
+  output       = "../store/generated"
+  fileName     = "kysely-types.ts"
+  enumFileName = "kysely-enums.ts"
+}
+
+model Company {
+  id        String   @id
+  name      String
+  status    String?
+  createdAt DateTime @db.Timestamptz(6)
+  updatedAt DateTime @db.Timestamptz(6)
+  @@map("companies")
+  @@schema("public")
+}
+
+model Product {
+  id             String   @unique
+  repositoryPath String
+  remote         String
+  stateRoot      String
+  status         String
+  policy         Json
+  companyId      String?
+  @@map("products")
+  @@schema("public")
+}
+
+model Project {
+  id               String   @id
+  productId        String
+  name             String
+  description      String?
+  status           String
+  createdByEventId String
+  createdAt         DateTime @db.Timestamptz(6)
+  updatedAt         DateTime @db.Timestamptz(6)
+  deletedAt         DateTime? @db.Timestamptz(6)
+  @@map("projects")
+  @@schema("public")
+}
+
+model Prd {
+  id                String   @id
+  projectIdentityId BigInt?
+  name              String
+  problem           String
+  solution          String
+  successCriteria   String
+  outOfScope        String
+  status            String
+  createdByEventId  String
+  createdAt         DateTime @db.Timestamptz(6)
+  updatedAt         DateTime @db.Timestamptz(6)
+  @@map("prds")
+  @@schema("public")
+}
+
+model Epic {
+  id                String   @id
+  projectIdentityId BigInt?
+  prdIdentityId     BigInt?
+  name              String
+  description       String?
+  status            String
+  createdByEventId  String
+  createdAt         DateTime @db.Timestamptz(6)
+  updatedAt         DateTime @db.Timestamptz(6)
+  @@map("epics")
+  @@schema("public")
+}
+
+model Story {
+  id                String   @id
+  projectIdentityId BigInt?
+  prdIdentityId     BigInt?
+  epicIdentityId    BigInt?
+  epicAbsenceReason String?
+  title             String
+  description       String?
+  status            String
+  createdByEventId  String
+  createdAt         DateTime @db.Timestamptz(6)
+  updatedAt         DateTime @db.Timestamptz(6)
+  @@map("stories")
+  @@schema("public")
+}
+
+model Task {
+  id               String   @id
+  productId        String
+  storyIdentityId  BigInt?
+  title            String
+  description      String?
+  taskCardPath     String?
+  status           String
+  priority         Int?
+  requiredProvider String?
+  requiredModel    String?
+  requiredThinking String?
+  ownedPaths       String[] @default([])
+  checkCommand     String?
+  reversibility    String?
+  estimatedCost    Decimal? @db.Decimal(20, 6)
+  createdByEventId String
+  createdAt        DateTime @db.Timestamptz(6)
+  updatedAt        DateTime @db.Timestamptz(6)
+  @@map("tasks")
+  @@schema("public")
+}
+
+model TaskDependency {
+  taskId          String
+  dependsOnTaskId String
+  kind            String
+  @@id([taskId, dependsOnTaskId, kind])
+  @@index([taskId], map: "task_dependencies_task_idx")
+  @@index([dependsOnTaskId], map: "task_dependencies_prerequisite_idx")
+  @@map("task_dependencies")
+  @@schema("public")
+}
+
+model TaskParallelHint {
+  taskId             String
+  parallelWithTaskId String
+  @@id([taskId, parallelWithTaskId])
+  @@index([parallelWithTaskId], map: "task_parallel_hints_reverse_idx")
+  @@map("task_parallel_hints")
+  @@schema("public")
+}
+
+model TaskStateEvent {
+  id            BigInt    @id @default(autoincrement())
+  entityKind    String
+  entityId      String
+  fromStatus    String?
+  toStatus      String
+  recordedAt    DateTime  @db.Timestamptz(6)
+  sourceAt      DateTime? @db.Timestamptz(6)
+  sourceEventId String?
+  actor         String
+  detail        Json
+  @@unique([entityKind, entityId, sourceEventId])
+  @@index([entityKind, entityId, recordedAt], map: "task_state_events_entity_idx")
+  @@map("task_state_events")
+  @@schema("public")
+}
+
+model Provider {
+  id   String @id
+  name String
+  @@map("providers")
+  @@schema("public")
+}
+
+model Model {
+  id              String @id
+  providerId      String
+  defaultThinking String?
+  @@map("models")
+  @@schema("public")
+}
+
+model AgentExecution {
+  id                  String    @id
+  taskId              String?
+  projectId           String?
+  agentId             String?
+  modelId             String
+  role                String
+  scopeKind           String?
+  scopeId             String?
+  parentExecutionId   String?
+  briefPath           String?
+  admission           String?
+  state               String
+  attempt             Int
+  startedAt           DateTime  @db.Timestamptz(6)
+  endedAt             DateTime? @db.Timestamptz(6)
+  outcome             String?
+  reason              String?
+  paneId              String?
+  tabId               String?
+  createdAt           DateTime  @db.Timestamptz(6)
+  updatedAt           DateTime  @db.Timestamptz(6)
+  completionReason    String?
+  evidenceSource      String?
+  unverifiedReason    String?
+  failureReason       String?
+  failureCode         String?
+  failureCause        String?
+  killReason          String?
+  killSemantics       String?
+  latestSourceEventId String?
+  startSourceEventId  String?
+  endSourceEventId    String?
+  sourceSessionSeq    Int?
+  @@index([projectId, state], map: "agent_executions_project_state_idx")
+  @@index([parentExecutionId], map: "agent_executions_parent_idx")
+  @@index([taskId], map: "agent_executions_task_idx")
+  @@index([agentId], map: "agent_executions_agent_idx")
+  @@index([modelId], map: "agent_executions_model_idx")
+  @@index([scopeKind, scopeId], map: "agent_executions_scope_idx")
+  @@map("agent_executions")
+  @@schema("public")
+}
+
+model AgentExecutionStep {
+  id            String    @id
+  executionId   String
+  stepOrder     Int
+  stepType      String
+  name          String?
+  status        String
+  startedAt     DateTime  @db.Timestamptz(6)
+  endedAt       DateTime? @db.Timestamptz(6)
+  outputSummary String?
+  outputData    Json?
+  error         String?
+  @@unique([executionId, stepOrder])
+  @@index([executionId, stepOrder], map: "agent_execution_steps_execution_order_idx")
+  @@map("agent_execution_steps")
+  @@schema("public")
+}
+
+model SessionBinding {
+  id            BigInt    @id @default(autoincrement())
+  executionId   String
+  taskId        String?
+  piSessionId   String?
+  status        String
+  reason        String?
+  source        String
+  recordedAt    DateTime  @db.Timestamptz(6)
+  sourceEventId String?
+  @@unique([executionId, piSessionId])
+  @@index([executionId], map: "session_bindings_execution_idx")
+  @@index([taskId], map: "session_bindings_task_idx")
+  @@map("session_bindings")
+  @@schema("public")
+}
+
+model UsageRecord {
+  id                             BigInt    @id @default(autoincrement())
+  taskId                         String?
+  executionId                    String
+  modelId                        String
+  source                         String
+  recordedAt                     DateTime
+  sourceAt                       DateTime? @db.Timestamptz(6)
+  inputTokensValue               BigInt?
+  inputTokensClassification      String
+  outputTokensValue              BigInt?
+  outputTokensClassification     String
+  cacheReadTokensValue           BigInt?
+  cacheReadTokensClassification  String
+  cacheWriteTokensValue          BigInt?
+  cacheWriteTokensClassification String
+  reasoningTokensValue            BigInt?
+  reasoningTokensClassification   String
+  totalTokensValue                BigInt?
+  totalTokensClassification       String
+  durationMsValue                 BigInt?
+  durationClassification          String
+  costUsdValue                    Decimal?  @db.Decimal(12, 6)
+  costClassification              String
+  sourceEventId                   String?
+  @@index([executionId], map: "usage_records_execution_idx")
+  @@index([taskId], map: "usage_records_task_idx")
+  @@index([modelId], map: "usage_records_model_idx")
+  @@index([sourceEventId], map: "usage_records_source_event_idx")
+  @@map("usage_records")
+  @@schema("public")
+}
+
+model ProjectorAppliedEvent {
+  eventId          String    @id
+  rawEventSha256   String
+  eventType        String
+  sourceSessionId  String?
+  sourceSessionSeq Int?
+  appliedAt        DateTime  @default(now()) @db.Timestamptz(6)
+  @@map("projector_applied_events")
+  @@schema("public")
+}
+
+model ProjectorCheckpoint {
+  path            String    @id
+  fileIdentity    String?
+  committedOffset BigInt
+  prefixSha256    String
+  size            BigInt
+  mtimeMs         Float
+  @@map("projector_checkpoints")
+  @@schema("public")
+}
+
+model EventStream {
+  streamId            BigInt    @default(autoincrement())
+  sessionId           String
+  sessionSeq          Int
+  id                  String    @id
+  schemaVersion       Int
+  recordedAt          DateTime  @db.Timestamptz(6)
+  sourceAt            DateTime? @db.Timestamptz(6)
+  eventType           String
+  agentId             String
+  hostId              String
+  runId               String?
+  taskId              String?
+  rawEventBytes       Bytes
+  rawEventSha256      Bytes
+  previousEventSha256 Bytes?
+  eventSha256         Bytes?
+  redactionApplied    Boolean
+  redactionCount      Int
+  redactionKinds      Json
+  importManifestId    BigInt
+  @@unique([sessionId, sessionSeq])
+  @@map("event_stream")
+  @@schema("public")
+}
+
+model ImportManifest {
+  id               BigInt    @id @default(autoincrement())
+  sourceKind       String
+  selectionJson    Json
+  entriesSha256    Bytes
+  sourceEventCount BigInt
+  sourceByteCount  BigInt
+  createdAt        DateTime  @db.Timestamptz(6)
+  status           String
+  @@map("import_manifests")
+  @@schema("public")
+}
+
+model IdentityValue {
+  id        BigInt  @id @default(autoincrement())
+  dimension String
+  presence  String
+  value     String?
+  @@unique([dimension, presence, value])
+  @@map("identity_values")
+  @@schema("public")
+}
+
+model IdentityForEvent {
+  eventId         String
+  dimension       String
+  identityValueId BigInt
+  @@id([eventId, dimension])
+  @@map("identity_for_events")
+  @@schema("public")
+}
+
+model MigrationProgress {
+  manifestDigest Bytes    @id
+  nextRecord     BigInt
+  totalRecords   BigInt
+  updatedAt      DateTime @default(now()) @db.Timestamptz(6)
+  @@map("migration_progress")
+  @@schema("public")
+}

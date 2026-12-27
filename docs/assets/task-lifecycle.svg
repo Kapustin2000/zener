@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 780" width="1280" height="780" role="img" aria-labelledby="t d">
+<title id="t">Zener task lifecycle</title>
+<desc id="d">Timing diagram of one leaf task from spawn to close, with pane, pi leaf, task state and event stream lanes, plus the admission gate drawn as a Zener curve and the failure paths.</desc>
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:13px;fill:#16231C}
+.b{font-weight:700} .s{fill:#41604D} .o{fill:#B93408} .m{text-anchor:middle} .e{text-anchor:end}
+.w{fill:none;stroke:#16231C;stroke-width:2} .ow{fill:none;stroke:#E8481C;stroke-width:2}
+</style>
+<defs>
+<pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M10 0V50M20 0V50M30 0V50M40 0V50M0 10H50M0 20H50M0 30H50M0 40H50" stroke="#DCE6CF" fill="none"/><path d="M0 0V50M0 0H50" stroke="#C5D6B9" stroke-width="1.5" fill="none"/></pattern>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#16231C"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#E8481C"/></marker>
+</defs>
+<rect width="1280" height="780" rx="6" fill="#EEF3E3"/><rect width="1280" height="780" rx="6" fill="url(#g)"/>
+<text x="40" y="48" class="b" style="font-size:24px">Timing diagram: one task, spawn to close</text>
+<text x="1240" y="48" class="e" style="font-size:15px">The state moves on recorded events only.</text>
+<path class="w" d="M270 152V390" style="stroke-width:1.2;stroke-dasharray:2 5"/>
+<circle cx="270" cy="82" r="12" fill="#16231C"/><text x="270" y="87" class="b m" style="fill:#EEF3E3">1</text>
+<text x="270" y="112" class="b m" style="font-size:14px">Spawn</text>
+<text x="270" y="129" class="m s">lifecycle</text>
+<text x="270" y="144" class="m s">spawn</text>
+<path class="w" d="M385 152V390" style="stroke-width:1.2;stroke-dasharray:2 5"/>
+<circle cx="385" cy="82" r="12" fill="#16231C"/><text x="385" y="87" class="b m" style="fill:#EEF3E3">2</text>
+<text x="385" y="112" class="b m" style="font-size:14px">Admission</text>
+<text x="385" y="129" class="m s">one shared</text>
+<text x="385" y="144" class="m s">gate</text>
+<path class="w" d="M490 152V390" style="stroke-width:1.2;stroke-dasharray:2 5"/>
+<circle cx="490" cy="82" r="12" fill="#16231C"/><text x="490" y="87" class="b m" style="fill:#EEF3E3">3</text>
+<text x="490" y="112" class="b m" style="font-size:14px">Pane</text>
+<text x="490" y="129" class="m s">Herdr tab</text>
+<text x="490" y="144" class="m s">and pane</text>
+<path class="w" d="M590 152V390" style="stroke-width:1.2;stroke-dasharray:2 5"/>
+<circle cx="590" cy="82" r="12" fill="#16231C"/><text x="590" y="87" class="b m" style="fill:#EEF3E3">4</text>
+<text x="590" y="112" class="b m" style="font-size:14px">pi works</text>
+<text x="590" y="129" class="m s">pinned</text>
+<text x="590" y="144" class="m s">model</text>
+<path class="w" d="M775 152V390" style="stroke-width:1.2;stroke-dasharray:2 5"/>
+<circle cx="775" cy="82" r="12" fill="#16231C"/><text x="775" y="87" class="b m" style="fill:#EEF3E3">5</text>
+<text x="775" y="112" class="b m" style="font-size:14px">Leaf-report</text>
+<text x="775" y="129" class="m s">agents</text>
+<text x="775" y="144" class="m s">leaf-report</text>
+<path class="w" d="M895 152V390" style="stroke-width:1.2;stroke-dasharray:2 5"/>
+<circle cx="895" cy="82" r="12" fill="#16231C"/><text x="895" y="87" class="b m" style="fill:#EEF3E3">6</text>
+<text x="895" y="112" class="b m" style="font-size:14px">Complete</text>
+<text x="895" y="129" class="m s">lifecycle</text>
+<text x="895" y="144" class="m s">complete</text>
+<path class="w" d="M1020 152V390" style="stroke-width:1.2;stroke-dasharray:2 5"/>
+<circle cx="1020" cy="82" r="12" fill="#16231C"/><text x="1020" y="87" class="b m" style="fill:#EEF3E3">7</text>
+<text x="1020" y="112" class="b m" style="font-size:14px">Verify</text>
+<text x="1020" y="129" class="m s">admin</text>
+<text x="1020" y="144" class="m s">verify</text>
+<path class="w" d="M1185 152V390" style="stroke-width:1.2;stroke-dasharray:2 5"/>
+<circle cx="1185" cy="82" r="12" fill="#16231C"/><text x="1185" y="87" class="b m" style="fill:#EEF3E3">8</text>
+<text x="1185" y="112" class="b m" style="font-size:14px">Close</text>
+<text x="1185" y="129" class="m s">lifecycle</text>
+<text x="1185" y="144" class="m s">close</text>
+<text x="40" y="182" class="b" style="font-size:15px">Herdr pane</text>
+<text x="40" y="200" class="s">open or closed</text>
+<path class="w" d="M215 205H486L494 170H1181L1189 205H1240" style="stroke-width:3.5;stroke-linejoin:round"/>
+<text x="40" y="244" class="b" style="font-size:15px">pi leaf</text>
+<text x="40" y="262" class="s">the noisy part</text>
+<path class="ow" d="M215 250H590L596 255L601 271L606 271L611 271L616 267L621 261L626 263L631 255L636 243L641 236L646 230L651 246L656 257L661 271L666 266L671 261L676 264L681 257L686 230L691 257L696 248L701 254L706 249L711 271L716 271L721 265L726 243L731 260L736 244L741 264L746 237L751 245L756 262L761 245L766 251L775 250H1240" style="stroke-width:3.5;stroke-linejoin:round"/>
+<text x="40" y="322" class="b" style="font-size:15px">Task state</text>
+<path class="w" d="M215 317H379" style="stroke-width:3"/>
+<path d="M380 317L390 300H585L595 317L585 334H390Z" fill="#FBFDF6" stroke="#16231C" stroke-width="2"/><text x="487.5" y="322" class="m b">admitted</text>
+<path d="M585 317L595 300H667L677 317L667 334H595Z" fill="#FBFDF6" stroke="#16231C" stroke-width="2"/><text x="631.0" y="322" class="m b">started</text>
+<path d="M667 317L677 300H890L900 317L890 334H677Z" fill="#FBFDF6" stroke="#16231C" stroke-width="2"/><text x="783.5" y="322" class="m b">running</text>
+<path d="M890 317L900 300H1015L1025 317L1015 334H900Z" fill="#FBFDF6" stroke="#16231C" stroke-width="2"/><text x="957.5" y="322" class="m b">completed</text>
+<path d="M1015 317L1025 300H1099L1109 317L1099 334H1025Z" fill="#FBFDF6" stroke="#16231C" stroke-width="2"/><text x="1062.0" y="322" class="m b">verified</text>
+<path d="M1099 317L1109 300H1235L1240 317L1235 334H1109Z" fill="#FBFDF6" stroke="#16231C" stroke-width="2"/><text x="1172.0" y="322" class="m">pane_reclaimable</text>
+<text x="40" y="386" class="b" style="font-size:15px">Event stream</text>
+<text x="40" y="404" class="s">append-only</text>
+<path class="w" d="M215 390H1240" style="stroke-width:5"/>
+<rect x="378" y="366" width="14" height="48" fill="#E8481C" stroke="#16231C" stroke-width="2"/><rect x="326" y="421" width="119" height="17" fill="#EEF3E3"/><text x="385" y="434" class="m b">child_admitted</text>
+<rect x="483" y="366" width="14" height="48" fill="#E8481C" stroke="#16231C" stroke-width="2"/><rect x="431" y="441" width="119" height="17" fill="#EEF3E3"/><text x="490" y="454" class="m b">pane_lifecycle</text>
+<rect x="583" y="366" width="14" height="48" fill="#E8481C" stroke="#16231C" stroke-width="2"/><rect x="535" y="421" width="111" height="17" fill="#EEF3E3"/><text x="590" y="434" class="m b">child_started</text>
+<rect x="768" y="366" width="14" height="48" fill="#E8481C" stroke="#16231C" stroke-width="2"/><rect x="688" y="421" width="174" height="17" fill="#EEF3E3"/><text x="775" y="434" class="m b">leaf_lifecycle_report</text>
+<rect x="888" y="366" width="14" height="48" fill="#E8481C" stroke="#16231C" stroke-width="2"/><rect x="832" y="441" width="126" height="17" fill="#EEF3E3"/><text x="895" y="454" class="m b">child_completed</text>
+<rect x="1013" y="366" width="14" height="48" fill="#E8481C" stroke="#16231C" stroke-width="2"/><rect x="957" y="421" width="126" height="17" fill="#EEF3E3"/><text x="1020" y="434" class="m b">child_completed</text>
+<rect x="961" y="438" width="119" height="17" fill="#EEF3E3"/><text x="1020" y="451" class="m s">verified: true</text>
+<rect x="1178" y="366" width="14" height="48" fill="#E8481C" stroke="#16231C" stroke-width="2"/><rect x="1126" y="421" width="119" height="17" fill="#EEF3E3"/><text x="1185" y="434" class="m b">pane_lifecycle</text>
+<rect x="1126" y="438" width="119" height="17" fill="#EEF3E3"/><text x="1185" y="451" class="m s">pane_reclaimed</text>
+<path class="w" d="M40 492H1240" />
+<text x="40" y="526" class="b" style="font-size:18px">Step 2: the admission gate</text>
+<text x="40" y="549">It holds until every check passes, then conducts.</text>
+<path class="w" d="M60 728H600" marker-end="url(#a)"/>
+<path class="w" d="M60 728V568" marker-end="url(#a)"/>
+<path class="w" d="M430 736V576" style="stroke-width:1.2;stroke-dasharray:2 5"/>
+<path class="ow" d="M62 722H400C424 722 430 714 433 694L446 576" style="stroke-width:5"/>
+<text x="80" y="590" class="b o">Holds: refused with a reason code</text>
+<text x="80" y="616">PATH_CONFLICT</text>
+<text x="80" y="637">PROVIDER_CAPACITY</text>
+<text x="80" y="658">PROBE_UNAVAILABLE</text>
+<text x="80" y="679">POWER_GUARD_ON_BATTERY_LOW</text>
+<text x="250" y="616">GLOBAL_CEILING</text>
+<text x="250" y="637">SCOPE_CAP</text>
+<text x="250" y="658">LANE_CAP_REACHED</text>
+<text x="464" y="616" class="b">Conducts:</text>
+<text x="464" y="637">child_admitted</text>
+<text x="430" y="754" class="m s">every check passes</text>
+<text x="670" y="526" class="b" style="font-size:18px">When an attempt fails</text>
+<text x="670" y="549">The failure is recorded as child_failed.</text>
+<rect x="670" y="592" width="90" height="34" fill="#FBFDF6" stroke="#16231C" stroke-width="2" />
+<text x="715.0" y="614" class="b m">failed</text>
+<path class="w" d="M760 609H819" marker-end="url(#a)"/>
+<rect x="820" y="592" width="110" height="34" fill="#FBFDF6" stroke="#16231C" stroke-width="2" />
+<text x="875.0" y="614" class="b m">retryable</text>
+<path class="w" d="M930 609H975" marker-end="url(#a)"/>
+<rect x="976" y="585" width="264" height="48" fill="#FBFDF6" stroke="#16231C" stroke-width="2" />
+<text x="1108.0" y="605" class="b m">lifecycle retry</text>
+<text x="1108.0" y="623" class="m s">at most 3 attempts in a wave</text>
+<path class="w" d="M952 609V683H975" marker-end="url(#a)"/>
+<circle cx="952" cy="609" r="5" fill="#16231C"/>
+<rect x="976" y="659" width="264" height="48" fill="#FBFDF6" stroke="#16231C" stroke-width="2" />
+<text x="1108.0" y="679" class="b m">lifecycle failover</text>
+<text x="1108.0" y="697" class="m s">provider limit: fallback route</text>
+<text x="670" y="683" class="s">After the third attempt</text>
+<text x="670" y="701" class="s">the orchestrator decides.</text>
+<text x="670" y="744" class="b">contact_unknown</text>
+<text x="798" y="744">only when a live pane goes silent</text>
+</svg>

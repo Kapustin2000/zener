@@ -1,0 +1,11 @@
+{
+  "name": "@zener/cli",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#cli/*": "./*"
+  },
+  "dependencies": {
+    "@zener/tui": "*"
+  }
+}

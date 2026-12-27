@@ -1,0 +1,52 @@
+{
+  // NOTE: this config is typecheck-only (noEmit); Node runs the .ts sources
+  // directly with native type stripping, there is no build step.
+  //
+  // Import aliases: package.json "imports" is the ONE source of truth
+  // (#src/*, #cli/*, #tui/*, #tests/*, #scripts/*; one per top-level source
+  // dir that is actually imported across). Node resolves it at runtime, and
+  // tsc honors it through moduleResolution nodenext, so there is no `paths`
+  // block here. The prefix is `#`, not `@`: Node only accepts "imports" keys
+  // that start with `#`. Relative imports that climb 2+ levels (`../../`) are
+  // replaced by an alias; `./x` and `../x` stay relative — EXCEPT inside
+  // packages/cli and packages/tui (each its own npm workspace, its own
+  // package.json), where Node resolves "#…" only against THAT package.json
+  // (nearest-ancestor, no fallthrough to root) and refuses an "imports"
+  // target that points outside the defining package at all
+  // (ERR_INVALID_PACKAGE_TARGET — verified empirically). So inside those two
+  // packages, #cli/* / #tui/* self-reference ("./*", same package only) but
+  // #src/#tests/#scripts are plain relative paths climbing back to the repo
+  // root, not aliases. zener-board's nuxt app has its own package.json
+  // (a separate "imports" scope, same rule) whose targets cannot leave that
+  // package either.
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "strict": true,
+    "strictFunctionTypes": true,
+    "useUnknownInCatchVariables": true,
+    "noImplicitThis": true,
+    "strictBindCallApply": true,
+    "alwaysStrict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    // Node strips types from these files by default: every type-only import
+    // must be `import type` and only erasable syntax is allowed.
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true
+  },
+  "include": [
+    "src/**/*.ts",
+    "packages/*/**/*.ts",
+    "tests/**/*.ts",
+    "scripts/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "**/.output",
+    "src/store/generated"
+  ]
+}

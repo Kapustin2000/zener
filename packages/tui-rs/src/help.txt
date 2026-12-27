@@ -1,0 +1,13 @@
+zener — ratatui UI over the harness snapshot (read-only; no Store access, no event_stream)
+
+Usage: zener [flags]            (run from the repo, or --root DIR)
+  --snapshot FILE    read this snapshot JSON instead of running `observe snapshot --json`
+  --decisions FILE   owner-decisions file passed to `observe snapshot`
+  --product ID       open ONE product (locked; only its data). Default: the core overview
+  --refresh S        snapshot refresh seconds (5..60, default 10)
+  --max-seconds S    hard cap for an interactive run (default 300)
+  --open-task ID     open that task's detail on start (card, history, dependency graph; read on demand)
+  --once             print one deterministic text frame and exit (no TTY)
+  --keys LIST        scripted keys applied first (before the --once frame, or before an interactive session starts): "tab,j,enter,esc,type:abc,ctrl-c"
+  --cols N --rows N  frame size for --once (default 120x34)
+Keys: ? help · Tab · j/k h/l · Enter open · Esc/u back · s follow · q quit · mouse: click a product / card

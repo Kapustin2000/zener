@@ -1,0 +1,50 @@
+{
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "imports": {
+    "#src/*": "./src/*",
+    "#cli/*": "./packages/cli/*",
+    "#tui/*": "./packages/tui/*",
+    "#tests/*": "./tests/*",
+    "#scripts/*": "./scripts/*"
+  },
+  "scripts": {
+    "harness:cli": "node packages/cli/harness.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest",
+    "test:db": "sh scripts/test/test-db.sh"
+  },
+  "dependencies": {
+    "dotenv": "17.4.2",
+    "hyparquet-writer": "0.16.12",
+    "kysely": "0.29.6",
+    "pg": "8.23.0"
+  },
+  "overrides": {
+    "ink": {
+      "react": "18.3.1"
+    },
+    "ink-testing-library": {
+      "react": "18.3.1"
+    }
+  },
+  "devDependencies": {
+    "@jest/globals": "^30.5.2",
+    "@playwright/test": "^1.64.0",
+    "@types/node": "26.6.2",
+    "@types/pg": "^8.23.1",
+    "@types/react": "18.3.31",
+    "ink": "5.2.1",
+    "ink-testing-library": "^4.0.0",
+    "jest": "^30.5.2",
+    "prisma": "7.10.0",
+    "prisma-kysely": "3.2.1",
+    "react": "18.3.1",
+    "typescript": "5.9.3"
+  }
+}

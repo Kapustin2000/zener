@@ -1,0 +1,13 @@
+node_modules/
+target/
+.DS_Store
+*.log
+*.live-pid
+
+# Local overrides; real environment variables always win (see .env.example).
+.env
+
+# Machine-local agent state and runtime output.
+.pi/
+.store/
+var/
