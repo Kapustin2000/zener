@@ -3,7 +3,7 @@
 **English | [Русская версия](README.ru.md)**
 
 <p align="center">
-  <img src="docs/assets/hero.svg" alt="Zener: a command-line tool admits tasks, runs coding agents in terminal panes, and records each step in a Postgres event stream" width="100%"/>
+  <img src="docs/assets/hero.svg" alt="Zener: tasks wait in a queue and pass one admission gate; one is refused with PATH_CONFLICT; three pi agents run in terminal panes; an agent's “done” is a claim until its report is stored in the append-only Postgres event stream" width="100%"/>
 </p>
 
 Zener runs several coding agents in parallel and keeps a record you can check. It takes a graph of tasks, decides which ones may start, launches each as a `pi` agent in its own terminal pane, and writes launches, reports and decisions to an append-only Postgres table.
@@ -14,14 +14,14 @@ It is a personal project: the harness its author used for daily work over a long
 
 Starting ten agents is easy. An hour later, the hard questions are which ones are still running, which two are editing the same file, and whether "done, all tests pass" is true.
 
-Zener answers them from recorded events. An agent can say it has finished, but the engine does not treat that as completion until there is a stored report to point to, and it keeps "completed" and "verified" as separate states.
+Zener answers them from recorded events. An agent can say it has finished, but its words alone never close a task. `lifecycle complete` needs a stored report, and a wave runs the task's own check. The engine keeps "completed" and "verified" as separate states.
 
 ## Ideas worth stealing
 
 These do not depend on the rest of the code.
 
 - **Evidence over claims.** `lifecycle complete` refuses a launched task unless it finds a stored report that belongs to that task and run and was filed after the launch was admitted. The one exception has a name of its own: `COMPLETED_WITHOUT_OBSERVED_START`. See [`completion-evidence.ts`](src/gateway/maintenance/completion-evidence.ts).
-- **One admission gate.** Manual launches and scheduled waves use the same policy functions under the same cross-process Postgres lock. The free-slot count is read and the slot is taken inside that lock, so two launchers cannot both take the last one. See [`admission/`](src/orchestration/schedule/admission/).
+- **One lock for every launch.** Manual launches and scheduled waves share one cross-process Postgres lock, one total cap and one battery check. The free-slot count is read and the slot is taken inside that lock, so two launchers cannot both take the last one. See [`admission/`](src/orchestration/schedule/admission/).
 - **Named refusals.** "No" comes with a reason code, such as `PATH_CONFLICT`, `LANE_CAP_REACHED` or `TASK_NOT_FOUND`. In most commands exit code 3 means that policy said no, as distinct from 1 (something broke) and 2 (wrong usage).
 - **Write before deliver.** An agent's report is committed to Postgres before anyone is notified. If the notification fails, the report is still there to be read. See [`leaf-report.ts`](src/communication/delivery/leaf-report.ts).
 - **Exact, approximate and unknown never blend.** Each usage figure carries its classification. If one input to a total is unknown, the total is unknown, not a smaller number that looks right. See [`usage-aggregate.ts`](src/gateway/metrics/usage-aggregate.ts).
@@ -57,7 +57,7 @@ A worker agent is called a *leaf*. It gets one task card and one agent file.
 5. **Complete.** `lifecycle complete --evidence leaf-report:<id>` accepts that report as evidence that the work ended.
 6. **Verify and close.** `admin verify --test-cmd "<command>"` runs your check. `lifecycle close` closes the pane, and refuses if the task is not verified.
 
-There are two ways to drive this. An orchestrator, human or agent, can launch leaves one at a time. Or `planning wave` can take a product's dependency graph and launch, verify and close its tasks itself. Retries, failover, scheduled jobs and the observer process are covered in [docs/how-it-works.md](docs/how-it-works.md).
+There are two ways to drive this. An orchestrator, human or agent, can launch leaves one at a time. Or `planning wave` can take a product's dependency graph and launch, verify and close its tasks itself. A wave takes a shorter path: the leaf prints a completion line instead of filing evidence by hand, the scheduler runs the task's check command, and path conflicts are checked only inside that wave. Retries, failover, scheduled jobs and the observer process are covered in [docs/how-it-works.md](docs/how-it-works.md).
 
 ## Quick start
 
@@ -130,11 +130,12 @@ Read from the author's database on 2026-11-22. They show how much the harness wa
 - **It is one person's tool.** The defaults, the model allowlist and some policies reflect one workflow. Changing the allowed models means editing [`policy.ts`](src/orchestration/dispatch/routing/policy.ts).
 - **It depends on `pi` and Herdr.** No other agent runtime or multiplexer is supported.
 - **It is built for one machine.** The setup assumes local Postgres and local panes. Daily use was on macOS; the battery guard works only there.
-- **Panes are not a sandbox.** Agents run with your user's permissions. Declared file paths prevent conflicting launches; it does not stop an agent from writing elsewhere.
+- **Panes are not a sandbox.** Agents run with your user's permissions. Declared file paths prevent conflicting launches; they do not stop an agent from writing elsewhere.
 - **Verification is as good as your check.** `admin verify` without `--test-cmd` marks a completed task verified without running anything. A wave is stricter: a task with no check command is not verified.
 - **Route confirmation is optional.** The `pi` extension that reports the provider and model actually in use loads only when `ZENER_PI_HOOKS_EXTENSION` is set.
-- **Tests do not call live models.** The suite (24 suites, 160 tests) runs against a disposable Postgres. It says nothing about the quality of agents' work.
-- **There are no releases or compatibility promises.** Commands and schema may change.
+- **Codex limits use your login.** If you run Codex routes, Zener reads the `pi` login token from `~/.pi/agent/auth.json` and asks an undocumented ChatGPT endpoint how much quota is left. The token goes only to OpenAI, and the endpoint may change without notice.
+- **Tests do not call live models.** The suite (25 suites, 162 tests) runs against a disposable Postgres. It says nothing about the quality of agents' work.
+- **There are no compatibility promises.** Commands and schema may change.
 
 ## Repository map
 

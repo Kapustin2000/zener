@@ -35,6 +35,8 @@ export interface TaskNode {
   dependencies: readonly string[];
   contract_dependencies?: readonly string[];   // CONTRACT_WAIT edges
   owned_paths: readonly string[];
+  /** Task card file as recorded in taskmgr; a wave hands it to the leaf. */
+  task_card_path?: string;
   /** Optional declared verifier argv; absence is verifier_not_run. */
   check_command?: readonly string[];
   required_provider: string; required_model: string; required_thinking: 'low'|'medium'|'high';

@@ -1,12 +1,10 @@
 #!/usr/bin/env bash
 # Provider guard (orchestrator tool). Usage: provider-guard.sh status | can-spawn <glm|codex|anthropic> | note-error <provider> [reason] | note-limit <provider> <seconds> [reason]
-# Codex model: gpt-6-luna ONLY, thinking MEDIUM for everything incl. gates; anthropic spawns stopped (cap 0).
-# State: var/provider-guard/<provider>.cooldown (epoch until which spawning is paused). Caps per owner 2026-10-04:
-#   glm 5 (observed safe ceiling; 10 caused kicked sessions), codex 6, anthropic(slot3) 4.
+# State: var/provider-guard/<provider>.cooldown (epoch until which spawning is paused). Caps are set in cap() below.
 set -uo pipefail
 D="${PROVIDER_GUARD_DIR:-$(cd "$(dirname "$0")/../.." && pwd)/var/provider-guard}"; mkdir -p "$D"
-cap() { case "$1" in glm) echo 5;;  # owner 2026-10-08: GLM glm-5.3-flash ENABLED again (observed safe ceiling 5; 10 caused kicked sessions); zai-coding-cn honours only low/high thinking, never medium
-       codex) echo 10;; anthropic) echo 10;;  # owner 2026-10-08: use Codex to the end before its reset; Anthropic+Codex+GLM OK, lane cap 14
+cap() { case "$1" in glm) echo 5;;  # observed safe ceiling; 10 caused dropped sessions
+       codex) echo 10;; anthropic) echo 10;;
  *) echo 0;; esac; }  # bash 3.2 (macOS): no associative arrays
 COOL=${COOLDOWN_SECONDS:-1200}
 live_count() { # count live leaf panes by the MODEL shown in the pane footer

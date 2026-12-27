@@ -28,7 +28,7 @@ sequenceDiagram
   H->>L: session start
   L->>ST: ADMISSION, progress (protocol and pi-hooks lines)
   L->>CLI: agents leaf-report --run-id --task-id --text
-  CLI->>ST: leaf_lifecycle_report (write-before-deliver)
+  CLI->>ST: leaf_report (write-before-deliver)
   Obs->>ST: read reports, monitor silence and limits
   Op->>ST: lifecycle complete --evidence leaf-report:id
   Op->>ST: admin verify
@@ -50,7 +50,7 @@ The files are written to `~/.zener/run/artifacts/<run_id>/` (the root can be ove
 
 ### 2. Admission
 
-The decision is made by one shared path (`src/gateway/admission/admission.ts`, policy in `src/orchestration/schedule/admission/policy.ts`); the wave loop uses it too. Checks run under an inter-process lock on Postgres data, so separate processes see the same slot counter:
+Manual launches (`--launch-only`) go through `src/gateway/admission/admission.ts`, with policy in `src/orchestration/schedule/admission/policy.ts`, and run every check below. The wave loop shares the lock, the total cap and the power guard. It checks path conflicts only between its own tasks, and does not run the provider-failure, probe or `GLOBAL_CEILING` checks. Checks run under an inter-process lock on Postgres data, so separate processes see the same slot counter:
 
 - **Path conflict** (`PATH_CONFLICT`): the candidate's `owned_paths` overlap with the paths of an occupied slot (`--owned-path` on spawn).
 - **Provider capacity** (`PROVIDER_CAPACITY`): a recent provider failure within a bounded window.
@@ -89,7 +89,7 @@ pi-hooks lines are additional integrity evidence: they do not create completion 
 
 ### 6. Leaf-report
 
-At the end the leaf calls the command from the footer: `agents leaf-report --run-id R --task-id T --text "<summary>"`. The report is first written to Postgres as a `leaf_lifecycle_report` event, and only then delivered (write-before-deliver, independent of the broker). The orchestrator reads reports: `agents leaf-report poll --run-id R` or the blocking `wait` (with `--all`, `--timeout-s`), then marks one as read with `consume --report-id`. Modes: `send` (default), `poll`, `wait`, `consume`, `list`.
+At the end the leaf calls the command from the footer: `agents leaf-report --run-id R --task-id T --text "<summary>"`. The report is first written to Postgres as a `leaf_report` event, and only then delivered (write-before-deliver, independent of the broker). The orchestrator reads reports: `agents leaf-report poll --run-id R` or the blocking `wait` (with `--all`, `--timeout-s`), then marks one as read with `consume --report-id`. Modes: `send` (default), `poll`, `wait`, `consume`, `list`.
 
 ### 7. Verify, complete, close
 
@@ -109,7 +109,7 @@ At the end the leaf calls the command from the footer: `agents leaf-report --run
 
 1. **DAG and planner** (`schedule/planning/planner.ts`): from tasks, dependencies, and owned paths it builds a `runnable_now` / `blocked` plan; a cycle in the graph is rejected (`CYCLE_REJECTED`). Blocking reasons are the codes `DEP_WAIT`, `CONTRACT_WAIT`, `PATH_CONFLICT`, `PROVIDER_CAPACITY`, and others; each decision is written as a `planner_decision`.
 2. **Loop** (`schedule/loop.ts`): on each tick the scheduler gets the authoritative set of running tasks, admits a batch no larger than the cap, launches leaves (`dispatch/attempt/launch.ts`), reads the protocol, classifies the outcome, runs verify, releases the slot, and replans. Freed slots are refilled with new work (on by default).
-3. **Agent:** the file is taken from `TaskRequest.agentFile`, otherwise from the wave's `--agent-file`; without a file the launch is rejected with `AGENT_FILE_INVALID`.
+3. **Agent:** the file is taken from `TaskRequest.agentFile`, otherwise from the wave's `--agent-file`; without a file the launch is rejected with `AGENT_FILE_INVALID`. The task card is the one given to `planning task create --task-card`; a relative path resolves against the current directory. A ready task without a readable card is refused with `TASK_GRAPH_MISSING_TASK_CARD` or `TASK_GRAPH_TASK_CARD_UNREADABLE`.
 
 ## Scheduled jobs
 
@@ -122,7 +122,7 @@ At the end the leaf calls the command from the footer: `agents leaf-report --run
 **Observer.** `observer start` is a separate process with leader election, external to the orchestrator. It only reads the Store and writes observations; it does not change task state. On each tick (by default in follow mode: it watches all live orchestrators; `--run-id` pins a single run for debugging) it:
 
 - wakes the orchestrator on unacknowledged operator mail (poke ladder, then operator notification);
-- processes `leaf_lifecycle_report` and wakes the orchestrator exactly once per recorded leaf-report (only for reports from its own workspace);
+- processes `leaf_report` and wakes the orchestrator exactly once per recorded leaf-report (only for reports from its own workspace);
 - detects dead leaf panes, idleness, and provider limits (mode `providerFailover`: `off`, `poke`, `auto`);
 - maintains the power guard (see the Admission section).
 

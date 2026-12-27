@@ -3,9 +3,11 @@ python3 - <<'EOF2'
 import json,os,subprocess
 a=json.load(open(os.path.expanduser("~/.pi/agent/auth.json")))["openai-codex"]
 tok=a.get("access") or a.get("access_token"); acc=a.get("accountId") or a.get("account_id")
-cmd=["curl","-s","-m","20","https://chatgpt.com/backend-api/wham/usage","-H","Authorization: Bearer "+tok,"-A","codex-cli"]
-if acc: cmd+=["-H","ChatGPT-Account-Id: "+acc]
-d=json.loads(subprocess.run(cmd,capture_output=True,text=True).stdout)["rate_limit"]
+# Headers go through stdin, so the token never appears in the process list.
+headers=['header = "Authorization: Bearer %s"' % tok]
+if acc: headers.append('header = "ChatGPT-Account-Id: %s"' % acc)
+cmd=["curl","-s","-m","20","-A","codex-cli","--config","-","https://chatgpt.com/backend-api/wham/usage"]
+d=json.loads(subprocess.run(cmd,input="\n".join(headers),capture_output=True,text=True).stdout)["rate_limit"]
 reached = d.get("limit_reached") is True
 # Prefer a reset for a window actually at its limit; do not infer a long cooldown from
 # the HUD footer or from an unrelated weekly reset. Output contains usage metadata only.

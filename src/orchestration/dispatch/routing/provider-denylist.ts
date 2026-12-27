@@ -11,7 +11,7 @@ export interface ProviderDenylist { mode: ProviderPolicyMode; deniedRoutes: read
 const DEFAULT_CONFIG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../config/provider-denylist.json');
 export const DEFAULT_PROVIDER_DENYLIST: ProviderDenylist = {
   mode: 'auto-deny',
-  deniedRoutes: [{ provider: 'zai-coding-cn', model: 'glm-*', rule: 'W42 owner rule: GLM is not used in this sprint' }],
+  deniedRoutes: [],
 };
 
 export function parseProviderDenylist(raw: unknown): ProviderDenylist {

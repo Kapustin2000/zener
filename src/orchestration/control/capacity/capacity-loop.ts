@@ -10,6 +10,11 @@ import type {
   CapacityPassFailure,
   CapacityRunResult,
 } from './types.ts';
+import { DEFAULT_LEAF_PROVIDER } from '#src/orchestration/dispatch/routing/policy.ts';
+
+/** The GLM provider id (`zai-coding-cn`) does not contain "glm". */
+const isGlmLane = (task: QueuedTask): boolean =>
+  task.provider === DEFAULT_LEAF_PROVIDER || (task.provider ?? '').toLowerCase().includes('glm');
 // types-split C1 shims: the loop's contract types MOVED to
 // ./types.ts (shim inventory there); this re-export keeps importers outside
 // src/orchestration/control/capacity/ unchanged.
@@ -111,11 +116,11 @@ export function createCapacityLoop(options: CapacityLoopOptions) {
         }
       }
       const dispatched: string[] = [];
-      const glmRunning = [...active].map((id) => options.queue.get(id)).filter((t): t is QueuedTask => t !== undefined && (t.provider ?? '').toLowerCase().includes('glm')).length;
+      const glmRunning = [...active].map((id) => options.queue.get(id)).filter((t): t is QueuedTask => t !== undefined && isGlmLane(t)).length;
       let glmCount = glmRunning;
       for (const task of options.queue.ready()) {
         if (active.size + dispatched.length >= totalCap) break;
-        const isGlm = (task.provider ?? '').toLowerCase().includes('glm');
+        const isGlm = isGlmLane(task);
         if (isGlm && glmCount >= glmCap) continue;
         try {
           await options.dispatch(task);

@@ -97,6 +97,7 @@ export function mapTaskGraphRows(tasks: readonly TaskRow[], edges: readonly Depe
       dependencies: [...new Set(dependencies.ordinary)].sort(),
       ...(dependencies.contract.length === 0 ? {} : { contract_dependencies: [...new Set(dependencies.contract)].sort() }),
       owned_paths: [...task.ownedPaths],
+      ...(task.taskCardPath === null ? {} : { task_card_path: task.taskCardPath }),
       ...(() => {
         const cc = checkCommand(task.checkCommand, task.id);
         return cc === undefined ? {} : { check_command: cc };

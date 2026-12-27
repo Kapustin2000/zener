@@ -160,23 +160,8 @@ export async function launchOne(d: LaunchDependencies): Promise<'launched' | 'de
                   system: composeSystemPart(HARNESS_SPAWN_V2_PREAMBLE, agentDef.body),
                   runId: run_id, taskId: id, cliPath: harnessCliAbsolutePath(),
                 }),
-                // `promptPath` is the exact same value the legacy "Read
-                // <promptPath> in full" pointer already used as the task
-                // card/brief today — read AS-IS when it is a real file. A
-                // taskmgr-originated task's own `promptPath` today is
-                // actually its WORKSPACE (cli/bridges/taskmgr-wave-graph.ts:
-                // "the taskmgr reader currently does not expose brief
-                // paths"), never a file — falling back to the legacy pointer
-                // SENTENCE as the task card's own content is therefore the
-                // faithful "same content, new delivery" migration for that
-                // caller, not a guess: it is byte-identical to what the
-                // child would have read as its first message before.
-                await readFile(promptPath, 'utf8').catch((error: NodeJS.ErrnoException) => {
-                  if (error.code === 'EISDIR' || error.code === 'ENOENT') {
-                    return `Read ${promptPath} in full and follow it exactly.`;
-                  }
-                  throw error;
-                }),
+                // The task card file. An unreadable card fails the launch.
+                await readFile(promptPath, 'utf8'),
               )),
               agentName: agentDef.name, definitionHash: agentDef.definitionHash,
             };

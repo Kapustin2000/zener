@@ -110,7 +110,7 @@ export const wave: Command = async (ctx) => {
   const db = new Db();
   try {
     const schema = typeof taskmgrSchemaFlag === 'string' ? taskmgrSchemaFlag : taskmgrSchema();
-    tasks = await readTaskmgrWaveRequests(db, schema, product, String(f.get('workspace') ?? ctx.cwd));
+    tasks = await readTaskmgrWaveRequests(db, schema, product, ctx.cwd);
   } catch (e) {
     const detail = e instanceof Error ? e.message : String(e);
     ctx.stderr(`harness wave: taskmgr graph ${detail.startsWith('TASK_GRAPH_') ? 'refused' : 'failed'}: ${detail}`);
